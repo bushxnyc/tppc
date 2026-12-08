@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 36 43% 91%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f5ebdd;
+  color: #212724;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@layer components {
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+}
+
+@layer utilities {
+  .brand-logo .brand-the {
+    font-family: var(--font-jakarta), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .brand-logo .brand-potted {
+    font-family: var(--font-cormorant), Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+  }
+  .brand-logo .brand-poundcake {
+    font-family: var(--font-cormorant), Georgia, serif;
+    font-weight: 500;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 26s linear infinite;
+}
