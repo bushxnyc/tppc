@@ -30,6 +30,7 @@ const config: Config = {
       },
       fontFamily: {
         display: ["var(--font-cormorant)", "Georgia", "serif"],
+        heading: ["var(--font-lobster)", "Georgia", "serif"],
         body: ["var(--font-jakarta)", "system-ui", "sans-serif"],
         script: ["var(--font-pinyon)", "cursive"],
       },

@@ -15,7 +15,7 @@ export function Wordmark({ light = false }: { light?: boolean }) {
     <span className="brand-logo inline-flex items-baseline leading-none">
       <span className={`brand-the ${light ? "text-gold-light" : "text-terra"}`}>The</span>
       <span
-        className={`brand-potted relative ml-[0.22em] ${light ? "text-ivory-light" : "text-forest"}`}
+        className={`brand-potted relative ${light ? "text-ivory-light" : "text-forest"}`}
       >
         Potted
         <BadgeMark

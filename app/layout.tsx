@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans, Pinyon_Script } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Plus_Jakarta_Sans,
+  Pinyon_Script,
+  Lobster_Two,
+} from "next/font/google";
 import "./globals.css";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
@@ -26,6 +31,14 @@ const pinyon = Pinyon_Script({
   display: "swap",
 });
 
+const lobster = Lobster_Two({
+  subsets: ["latin"],
+  weight: ["700"],
+  style: ["normal", "italic"],
+  variable: "--font-lobster",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "The Potted Poundcake | Artisan Cake Bars · Hapeville, GA",
   description:
@@ -39,7 +52,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jakarta.variable} ${pinyon.variable}`}>
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${jakarta.variable} ${pinyon.variable} ${lobster.variable}`}
+    >
       <body className="font-body">
         <a
           href="#main"

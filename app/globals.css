@@ -28,9 +28,9 @@ body {
 
 @layer utilities {
   .brand-logo .brand-the {
-    font-family: var(--font-jakarta), system-ui, sans-serif;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-family: var(--font-pinyon), cursive;
+    font-size: 1.05em;
+    margin-right: 0.25rem;
   }
   .brand-logo .brand-potted {
     font-family: var(--font-cormorant), Georgia, serif;

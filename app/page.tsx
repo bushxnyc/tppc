@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { ALL_FLAVORS, GALLERY, STORY_PILLARS, SITE } from "@/lib/data";
-import { Reveal, CtaBand } from "./components/ui";
+import { Reveal, CtaBand, Parallax } from "./components/ui";
 import { Wordmark } from "./components/Logo";
 import { FlavorCard } from "./components/FlavorCard";
 
@@ -13,14 +13,21 @@ export default function HomePage() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden bg-forest text-ivory-light">
-        <div
-          className="absolute inset-0 opacity-25"
-          style={{
-            backgroundImage: "url('/photos/floral-three-tier.webp')",
-            backgroundSize: "cover",
-            backgroundPosition: "50% 42%",
-          }}
-        />
+        <Parallax
+          from={-60}
+          to={90}
+          offset={["start start", "end start"] as never}
+          className="absolute inset-x-0 -top-[14%] h-[128%] opacity-25"
+        >
+          <div
+            className="h-full w-full"
+            style={{
+              backgroundImage: "url('/photos/floral-three-tier.webp')",
+              backgroundSize: "cover",
+              backgroundPosition: "50% 42%",
+            }}
+          />
+        </Parallax>
         <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/70 via-forest/60 to-forest" />
         <div className="relative mx-auto max-w-[1400px] px-6 pb-24 pt-36 sm:px-10 sm:pb-32 sm:pt-44 lg:px-14">
           <div className="flex items-center gap-4 sm:gap-5">
@@ -144,23 +151,25 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            {galleryPreview.map((g, i) => (
-              <Reveal
-                key={g.id}
-                delay={i * 0.05}
-                className={i % 3 === 0 ? "col-span-2" : ""}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={g.image}
-                  alt={g.alt}
-                  style={{ objectPosition: g.focus }}
-                  className={`w-full rounded-[1.25rem] object-cover ${
-                    i % 3 === 0 ? "aspect-[16/9]" : "aspect-[4/5]"
-                  }`}
-                />
-              </Reveal>
-            ))}
+            {galleryPreview.map((g, i) => {
+              const wide = i % 3 === 0;
+              const [from, to] = wide ? [24, -24] : i % 2 === 0 ? [40, -40] : [-30, 60];
+              return (
+                <Reveal key={g.id} delay={i * 0.05} className={wide ? "col-span-2" : ""}>
+                  <Parallax from={from} to={to}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={g.image}
+                      alt={g.alt}
+                      style={{ objectPosition: g.focus }}
+                      className={`w-full rounded-[1.25rem] object-cover ${
+                        wide ? "aspect-[16/9]" : "aspect-[4/5]"
+                      }`}
+                    />
+                  </Parallax>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -30,7 +30,9 @@ export function FlavorCard({ flavor, index }: { flavor: Flavor; index?: number }
           {available ? "Available" : "Coming soon"}
         </span>
       </div>
-      <h3 className="mt-4 font-display text-2xl text-forest">{flavor.name}</h3>
+      <h3 className="mt-4 font-heading text-3xl font-bold leading-tight text-forest">
+        {flavor.name}
+      </h3>
       <p className="mt-1 font-display text-lg italic text-terra-deep">{flavor.note}</p>
       <p className="mt-4 flex-1 text-sm leading-relaxed text-ink/75">{flavor.description}</p>
       <Link

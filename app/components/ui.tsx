@@ -1,11 +1,45 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
+
+type ScrollOffset = Parameters<typeof useScroll>[0] extends infer O
+  ? O extends { offset?: infer F }
+    ? F
+    : never
+  : never;
+
+/**
+ * Scroll-linked parallax, mirroring the original site's Framer Motion setup
+ * (useScroll + useTransform on scrollYProgress). The wrapped content is
+ * translated along Y from `from`→`to` (px) as the element passes the viewport.
+ */
+export function Parallax({
+  children,
+  from = 0,
+  to = 0,
+  offset = ["start end", "end start"] as unknown as ScrollOffset,
+  className = "",
+}: {
+  children: ReactNode;
+  from?: number;
+  to?: number;
+  offset?: ScrollOffset;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset });
+  const y = useTransform(scrollYProgress, [0, 1], [from, to]);
+  return (
+    <motion.div ref={ref} style={{ y }} className={className}>
+      {children}
+    </motion.div>
+  );
+}
 
 export function Reveal({
   children,
